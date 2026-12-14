@@ -27,6 +27,8 @@ public class DriveIOReal implements DriveIO {
     // 只控制左ID3和右ID1，不创建或输出其他机构。
     left.set(l); right.set(r);
   }
+
+
   @Override public void updateInputs(Inputs inputs) {
     inputs.leftOutput=leftRequest; inputs.rightOutput=rightRequest;
     inputs.leftMotorRps=left.getVelocity().getValueAsDouble();
