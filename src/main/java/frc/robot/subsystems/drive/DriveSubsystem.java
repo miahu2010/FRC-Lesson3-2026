@@ -7,8 +7,10 @@ import frc.robot.Constants;
 /** 底盘能力层。Command 说要做什么，Subsystem 决定怎样调用 IO。 */
 public class DriveSubsystem extends SubsystemBase {
   // 输出是占空比请求；测量和目标均为电机 RPS，不是轮速 m/s。
-  private final edu.wpi.first.math.controller.PIDController leftPID = new edu.wpi.first.math.controller.PIDController(0.04,0,0,0.02);
-  private final edu.wpi.first.math.controller.PIDController rightPID = new edu.wpi.first.math.controller.PIDController(0.04,0,0,0.02);
+  private final edu.wpi.first.math.controller.PIDController leftPID = new edu.wpi.first.math.controller.PIDController(
+      Constants.DRIVE_VELOCITY_KP, Constants.DRIVE_VELOCITY_KI, Constants.DRIVE_VELOCITY_KD, Constants.LOOP_SECONDS);
+  private final edu.wpi.first.math.controller.PIDController rightPID = new edu.wpi.first.math.controller.PIDController(
+      Constants.DRIVE_VELOCITY_KP, Constants.DRIVE_VELOCITY_KI, Constants.DRIVE_VELOCITY_KD, Constants.LOOP_SECONDS);
   private final DriveIO io;
   private final DriveIO.Inputs inputs = new DriveIO.Inputs();
   public DriveSubsystem(DriveIO io) { this.io=io; }
@@ -24,7 +26,6 @@ public class DriveSubsystem extends SubsystemBase {
   public void resetPID(){leftPID.reset();rightPID.reset();}
   /** 闭环：用本轮最新反馈计算误差，再计算输出。每轮调用一次。 */
   public void velocity(double leftRps,double rightRps){
-    leftPID.setPID(0.04,0,0); rightPID.setPID(0.04,0,0);
     SmartDashboard.putNumber("Drive/TargetLeftRps",leftRps);
     SmartDashboard.putNumber("Drive/TargetRightRps",rightRps);
     setOutputs(leftPID.calculate(inputs.leftMotorRps,leftRps),rightPID.calculate(inputs.rightMotorRps,rightRps));

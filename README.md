@@ -5,7 +5,7 @@
 1 开环：左右固定 0.15。2 Arcade：前进与转向混合。3 速度闭环：目标左右 12 电机 RPS，P=0.04，I=D=0。
 AdvantageScope 连接 Simulator 的普通 NT4：画 Drive/LeftOutput、LeftMotorRps、TargetLeftRps，SimLoad 放布尔区域。
 模型第 2-4 秒增加负载：开环速度下降；P 控制可补偿一部分，但存在稳态误差。不要承诺纯 P 会达到目标。
-实验后改 P：在 DriveSubsystem.velocity 中两处 0.04 同步修改，重新构建并重启模拟；先用 0.01、0.04 对比。I、D 先保持零，不要求现场整定。
+实验后改 P：在 Constants.java 中修改 DRIVE_VELOCITY_KP，重新构建并重启模拟；先用 0.01、0.04 对比。I、D 参数也集中在 Constants.java，先保持零，不要求现场整定。
 输出限幅仍为 0.25，目标过大时不可能达到；模型不是实车调参依据。真实硬件启动明确拒绝，避免把未经核对的反馈方向用于闭环。
 
 ## 一小时建议
