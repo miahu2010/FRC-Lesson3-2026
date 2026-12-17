@@ -1,0 +1,17 @@
+root = true
+
+[*.java]
+charset = utf-8
+indent_style = space
+indent_size = 4
+tab_width = 4
+max_line_length = 120
+trim_trailing_whitespace = true
+insert_final_newline = true
+ij_continuation_indent_size = 8
+ij_java_call_parameters_wrap = normal
+ij_java_method_call_chain_wrap = normal
+ij_java_binary_operation_wrap = normal
+ij_java_ternary_operation_wrap = normal
+ij_java_assignment_wrap = normal
+ij_java_keep_simple_methods_in_one_line = false
